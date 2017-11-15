@@ -19,6 +19,10 @@ Previously, the file would live at the root of your project by default (`/path/t
 
 If you're unsure, you can just build your project and the plugin will also create the file for you if it doesn't exist.
 
+**Suggested Action To Take:** Move version file over to app module folder and remove `revision` from file.
+
+***
+
 ### Build It Yourself
 Version 1 was a versioning tool that would also build your projects for you. If you were tell AndroidAutoVersion to update your project version, it would subsequently run a release build of your project. 
 
@@ -27,6 +31,10 @@ Version 2 is more focused and because of that, AndroidAutoVersion never builds y
 - `./gradlew bumpPatch`
 - `./gradlew bumpMinor`
 - `./gradlew bumpMajor`
+
+**Suggested Action To Take:** None
+
+***
 
 ### Release Task
 In version 1, you had something like the following in your `build.gradle` file:
@@ -40,6 +48,10 @@ androidAutoVersion {
 ```
 
 In version 2, AndroidAutoVersion doesn't need to know which task is your release task, which is why this has been removed.
+
+**Suggested Action To Take:** Delete `releaseTask`.
+
+***
 
 ### Beta Configuration
 Another version 1 feature was the ability to assign a beta suffix to the `versionName` by having a beta configuration block:
@@ -68,6 +80,10 @@ android {
 }
 ```
 
+**Suggested Action To Take:** Delete `beta` block and use build variants.
+
+***
+
 ### Post Hooks
 In version 1, users also had the ability to run tasks after versioning (such as committing to git):
 
@@ -88,6 +104,10 @@ In version 2, post hooks has been removed in favor of scripting these build proc
 ```
 ./gradlew clean bumpPatch assembleRelease && git add app/version && git commit -m "Update version."
 ```
+
+**Suggested Action To Take:** Delete all `postHooks` and use a bash script (or similar) to fulfill your build process needs.
+
+***
 
 ### Summary
 At the end of the migration you should have any empty block like so:
