@@ -24,7 +24,7 @@ If you're unsure, you can just build your project and the plugin will also creat
 ***
 
 ### Build It Yourself
-Version 1 was a versioning tool that would also build your projects for you. If you were tell AndroidAutoVersion to update your project version, it would subsequently run a release build of your project. 
+Version 1 was a versioning tool that would also build your projects for you. If you were to tell AndroidAutoVersion to update your project version, it would subsequently run a release build of your project. 
 
 Version 2 is more focused and because of that, AndroidAutoVersion never builds your project when versioning. It only updates the version file. Because of this, there's only 3 commands you need to worry about:
 
